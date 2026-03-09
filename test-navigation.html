@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation Test</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; }
+    
+    /* Navigation styles */
+    .navigation { 
+      position: fixed; 
+      top: 0; 
+      width: 100%; 
+      background: #333; 
+      z-index: 1000;
+    }
+    .nav-container { 
+      max-width: 1200px; 
+      margin: 0 auto; 
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-toggle { 
+      display: none; 
+      background: none; 
+      border: none; 
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+    .hamburger {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background: white;
+      position: relative;
+    }
+    .hamburger::before,
+    .hamburger::after {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 3px;
+      background: white;
+      left: 0;
+    }
+    .hamburger::before { top: -8px; }
+    .hamburger::after { top: 8px; }
+    
+    .nav-menu { 
+      list-style: none; 
+      display: flex; 
+      gap: 2rem;
+    }
+    .nav-link { 
+      color: white; 
+      text-decoration: none; 
+      padding: 0.5rem 1rem;
+      transition: background 0.3s;
+    }
+    .nav-link:hover,
+    .nav-link:focus { 
+      background: rgba(255,255,255,0.1); 
+      outline: 2px solid white;
+    }
+    .nav-link.active { 
+      background: rgba(255,255,255,0.2); 
+      font-weight: bold;
+    }
+    
+    /* Mobile styles */
+    @media (max-width: 768px) {
+      .nav-toggle { display: block; }
+      .nav-menu {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #333;
+        flex-direction: column;
+        gap: 0;
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+      }
+      .nav-menu.active {
+        transform: translateX(0);
+      }
+      .nav-link {
+        display: block;
+        padding: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+    }
+    
+    /* Section styles */
+    section { 
+      min-height: 100vh; 
+      padding: 100px 2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #home { background: #f0f0f0; }
+    #about { background: #e0e0e0; }
+    #skills { background: #d0d0d0; }
+    #projects { background: #c0c0c0; }
+    #contact { background: #b0b0b0; }
+    
+    .section-container {
+      max-width: 800px;
+      text-align: center;
+    }
+    h1, h2 { margin-bottom: 1rem; }
+    .cta-button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: #333;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navigation" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Sections -->
+  <section id="home">
+    <div class="section-container">
+      <h1>Home Section</h1>
+      <p>This is the home section. Scroll down to test navigation.</p>
+      <a href="#contact" class="cta-button">Get In Touch</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-container">
+      <h2>About Section</h2>
+      <p>This is the about section. Notice how the navigation highlights change as you scroll.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-container">
+      <h2>Skills Section</h2>
+      <p>This is the skills section. Try clicking navigation links for smooth scrolling.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-container">
+      <h2>Projects Section</h2>
+      <p>This is the projects section. Test keyboard navigation with Tab and Enter keys.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-container">
+      <h2>Contact Section</h2>
+      <p>This is the contact section. On mobile, test the hamburger menu toggle.</p>
+    </div>
+  </section>
+
+  <script src="js/navigation.js"></script>
+</body>
+</html>
